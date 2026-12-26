@@ -1,0 +1,39 @@
+/* Etiqueta pequeña. Se puede ajustar: --ui-badge-color (color) y --ui-badge-radius (redondeo). */
+@layer components {
+  :where(.ui-badge) {
+    --_badge-color: var(--ui-color-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.3em 0.75em;
+    border: var(--ui-border-width) solid color-mix(in oklab, var(--ui-badge-color, var(--_badge-color)) 40%, transparent);
+    border-radius: var(--ui-badge-radius, var(--ui-radius-control));
+    corner-shape: var(--ui-corner-shape);
+    background-color: color-mix(in oklab, var(--ui-badge-color, var(--_badge-color)) 14%, transparent);
+    color: var(--ui-color-text);
+    font-size: var(--ui-text-xs);
+    font-weight: var(--ui-weight-semibold);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+  :where(.ui-badge[data-tone="accent"]) { --_badge-color: var(--ui-color-accent); }
+  :where(.ui-badge[data-tone="success"]) { --_badge-color: var(--ui-color-success); }
+  :where(.ui-badge[data-tone="warning"]) { --_badge-color: var(--ui-color-warning); }
+  :where(.ui-badge[data-tone="danger"]) { --_badge-color: var(--ui-color-danger); }
+  :where(.ui-badge[data-tone="neutral"]) { --_badge-color: var(--ui-color-text-muted); }
+
+  :where(.ui-badge[data-variant="solid"]) {
+    background-color: var(--ui-badge-color, var(--_badge-color));
+    color: var(--ui-color-bg);
+  }
+  :where(.ui-badge[data-variant="outline"]) {
+    background-color: transparent;
+  }
+  :where(.ui-badge[data-dot])::before {
+    content: "";
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    border-radius: 50%;
+    background-color: var(--ui-badge-color, var(--_badge-color));
+  }
+}

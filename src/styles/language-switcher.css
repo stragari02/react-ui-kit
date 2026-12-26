@@ -1,0 +1,37 @@
+/* Selector de idioma. Cada idioma se muestra con su propio nombre y se marca el activo. */
+@layer components {
+  :where(.ui-lang-list) {
+    display: flex;
+    gap: var(--ui-space-1);
+  }
+  :where(.ui-lang-link) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--ui-space-3);
+    border-radius: min(var(--ui-radius-control), var(--ui-radius-md));
+    color: var(--ui-color-text-muted);
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-weight-semibold);
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    :where(.ui-lang-link:hover) {
+      color: var(--ui-color-text);
+    }
+  }
+  /* Código corto ("ES"): solo se muestra cuando la barra de menú es angosta */
+  :where(.ui-lang-short) {
+    display: none;
+  }
+  :where(.ui-lang-link[aria-current="true"]) {
+    background-color: var(--ui-color-primary-soft);
+    color: var(--ui-color-text);
+  }
+
+  :where(.ui-lang[data-variant="segmented"]) :where(.ui-lang-list) {
+    padding: 2px;
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: min(var(--ui-radius-control), var(--ui-radius-lg));
+  }
+}

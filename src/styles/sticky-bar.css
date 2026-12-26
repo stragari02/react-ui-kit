@@ -1,0 +1,74 @@
+/*
+ * Barra fija abajo en celulares, con el botón de WhatsApp siempre a mano.
+ *
+ * - Mientras se baja, queda pegada abajo; al llegar al final se queda debajo del pie, sin taparlo.
+ * - Deja libre la zona de la barra del teléfono.
+ * - Arriba del todo está oculta y aparece al empezar a bajar (si el movimiento está apagado, siempre se ve).
+ * - Solo en pantallas angostas; en las grandes el botón ya está a la vista.
+ * Se puede ajustar: --ui-sticky-bar-bg (fondo) y --ui-sticky-bar-border-color (borde).
+ */
+@layer components {
+  :where(.ui-sticky-bar) {
+    --_sticky-bar-bg: color-mix(in oklab, var(--ui-color-bg) 86%, transparent);
+    position: sticky;
+    inset-block-end: 0;
+    z-index: var(--ui-z-sticky);
+    padding-block: var(--ui-space-2) max(var(--ui-space-2), env(safe-area-inset-bottom, 0px));
+    padding-inline: max(var(--ui-container-x), env(safe-area-inset-left, 0px)) max(var(--ui-container-x), env(safe-area-inset-right, 0px));
+    border-block-start: var(--ui-border-width) solid var(--ui-sticky-bar-border-color, var(--ui-color-border));
+    background: var(--ui-sticky-bar-bg, var(--_sticky-bar-bg));
+    backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+    color: var(--ui-color-text);
+  }
+  :where(.ui-sticky-bar-inner) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-2) var(--ui-space-4);
+    max-inline-size: var(--ui-container-narrow);
+    margin-inline: auto;
+  }
+  /* El texto se achica si hace falta; el botón mantiene su tamaño para tocarlo fácil */
+  :where(.ui-sticky-bar-inner) > :where(:not(a, button)) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    line-height: var(--ui-leading-snug);
+  }
+  :where(.ui-sticky-bar-inner) > :where(a, button) {
+    flex: none;
+  }
+
+  /* Al navegar con teclado, lo enfocado nunca queda escondido detrás de la barra */
+  :where(html:has(.ui-sticky-bar)) {
+    scroll-padding-block-end: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (width >= 60rem) {
+    :where(.ui-sticky-bar) {
+      display: none;
+    }
+    :where(html:has(.ui-sticky-bar)) {
+      scroll-padding-block-end: 0;
+    }
+  }
+
+  @keyframes ui-sticky-bar-reveal {
+    from {
+      translate: 0 110%;
+      visibility: hidden;
+    }
+    to {
+      translate: 0 0;
+      visibility: visible;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      :where(.ui-sticky-bar[data-reveal]) {
+        animation: ui-sticky-bar-reveal linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 40svh;
+      }
+    }
+  }
+}

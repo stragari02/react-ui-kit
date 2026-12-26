@@ -1,0 +1,97 @@
+/*
+ * Títulos y textos.
+ * Se puede ajustar: --ui-heading-size, --ui-heading-color, --ui-text-size, --ui-text-color
+ * y --ui-text-measure (ancho máximo del texto).
+ * El tema da la personalidad: letra, grosor y mayúsculas de los títulos (--ui-heading-*)
+ * y de las etiquetas pequeñas (--ui-eyebrow-*).
+ */
+@layer components {
+  :where(.ui-heading) {
+    --_size: var(--ui-text-3xl);
+    --_leading: var(--ui-leading-snug);
+    --_tracking: var(--ui-tracking-heading);
+    font-family: var(--ui-heading-font);
+    font-weight: var(--ui-heading-weight);
+    font-size: var(--ui-heading-size, var(--_size));
+    line-height: var(--_leading);
+    letter-spacing: var(--_tracking);
+    text-transform: var(--ui-heading-transform);
+    color: var(--ui-heading-color, inherit);
+  }
+  :where(.ui-heading[data-size="display"]) {
+    --_size: var(--ui-text-display);
+    --_leading: var(--ui-leading-tight);
+    --_tracking: var(--ui-tracking-display);
+  }
+  :where(.ui-heading[data-size="4xl"]) {
+    --_size: var(--ui-text-4xl);
+    --_leading: var(--ui-leading-tight);
+    --_tracking: var(--ui-tracking-display);
+  }
+  :where(.ui-heading[data-size="3xl"]) { --_size: var(--ui-text-3xl); }
+  :where(.ui-heading[data-size="2xl"]) { --_size: var(--ui-text-2xl); }
+  :where(.ui-heading[data-size="xl"]) { --_size: var(--ui-text-xl); }
+  :where(.ui-heading[data-size="lg"]) { --_size: var(--ui-text-lg); }
+  :where(.ui-heading[data-variant="gradient"]) {
+    background: linear-gradient(90deg, var(--ui-color-primary), var(--ui-color-accent));
+    background-clip: text;
+    color: transparent;
+  }
+
+  :where(.ui-text) {
+    --_size: inherit;
+    --_color: inherit;
+    font-size: var(--ui-text-size, var(--_size));
+    color: var(--ui-text-color, var(--_color));
+    max-inline-size: var(--ui-text-measure, var(--ui-measure));
+  }
+  :where(.ui-text[data-size="xs"]) { --_size: var(--ui-text-xs); }
+  :where(.ui-text[data-size="sm"]) { --_size: var(--ui-text-sm); }
+  :where(.ui-text[data-size="base"]) { --_size: var(--ui-text-base); }
+  :where(.ui-text[data-size="lg"]) { --_size: var(--ui-text-lg); }
+  :where(.ui-text[data-size="xl"]) { --_size: var(--ui-text-xl); }
+  :where(.ui-text[data-tone="muted"]) { --_color: var(--ui-color-text-muted); }
+  :where(.ui-text[data-tone="primary"]) { --_color: var(--ui-color-primary); }
+  :where(.ui-text[data-tone="accent"]) { --_color: var(--ui-color-accent); }
+
+  :where(.ui-text[data-variant="lead"]) {
+    --_color: var(--ui-color-text-muted);
+    font-size: var(--ui-text-size, var(--ui-text-xl));
+    line-height: var(--ui-leading-snug);
+  }
+  :where(.ui-text[data-variant="eyebrow"]) {
+    --_color: var(--ui-eyebrow-color);
+    font-family: var(--ui-eyebrow-font);
+    font-size: var(--ui-text-size, var(--ui-text-sm));
+    font-weight: var(--ui-weight-semibold);
+    letter-spacing: var(--ui-tracking-caps);
+    text-transform: uppercase;
+  }
+  :where(.ui-text[data-variant="mono"]) {
+    font-family: var(--ui-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(.ui-heading, .ui-text):where([data-align="start"]) { text-align: start; }
+  :where(.ui-heading, .ui-text):where([data-align="center"]) { text-align: center; margin-inline: auto; }
+  :where(.ui-heading, .ui-text):where([data-align="end"]) { text-align: end; margin-inline-start: auto; }
+}
+
+/* Palabra destacada en títulos (lo que va entre asteriscos en la configuración).
+   El tema decide cómo se ve: degradado de color, letra cursiva o efecto de resaltador. */
+@layer components {
+  :where(.ui-highlight) {
+    color: var(--ui-highlight-color);
+    background: var(--ui-highlight-bg);
+    background-clip: var(--ui-highlight-clip);
+    -webkit-background-clip: var(--ui-highlight-clip);
+    font-family: var(--ui-highlight-font);
+    font-style: var(--ui-highlight-style);
+    font-weight: var(--ui-highlight-weight);
+    text-transform: var(--ui-highlight-transform);
+    /* Un poco de aire para que las letras no se corten en los bordes */
+    padding-inline: 0.04em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}

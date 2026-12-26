@@ -1,0 +1,9 @@
+/* Punto de entrada: valores base y todos los temas. */
+@layer reset, tokens, base, layout, components, sections, themes, overrides;
+
+@import "./tokens.css";
+@import "./themes/neon-grid.css";
+@import "./themes/aurora-glass.css";
+@import "./themes/solar-mono.css";
+@import "./themes/graphite.css";
+@import "./themes/orbita.css";

@@ -1,0 +1,174 @@
+/*
+ * Producto que se desarma y se vuelve a armar al bajar por la página.
+ *
+ * Por defecto se ve el producto armado y quieto. Solo si el navegador lo permite, la persona
+ * no pidió menos movimiento y la pantalla es lo bastante alta, el producto se queda fijo
+ * un rato mientras sus piezas se separan y vuelven.
+ * Con movimiento "suave" se separan menos; con movimiento apagado no se mueven.
+ *
+ * Se puede ajustar:
+ *   --ui-exploded-length  cuánto hay que bajar para completar la animación (0px = sin quedarse fijo)
+ *   --ui-exploded-size    ancho del producto
+ *   --ui-exploded-ratio   proporción del recuadro
+ *   --ui-exploded-top     distancia desde arriba mientras está fijo
+ *   --ui-exploded-range   en qué tramo del scroll ocurre
+ *   --ui-exploded-part-keyframes / --ui-exploded-label-keyframes
+ *                         animación a usar: la normal (arma → desarma → arma) o la "-out"
+ *                         (arma → desarma, usada en celulares)
+ *   --ui-exploded-label-bg fondo de las etiquetas
+ * Cada pieza trae su propio movimiento desde el componente.
+ */
+@layer components {
+  :where(.ui-exploded) {
+    --_length: 220svh;
+    --_top: calc(var(--ui-navbar-height, 4rem) + var(--ui-space-5));
+    position: relative;
+  }
+  /* En celulares la animación es más corta */
+  @container (width < 40rem) {
+    :where(.ui-exploded) {
+      --_length: 150svh;
+    }
+  }
+
+  :where(.ui-exploded-stage) {
+    /* Las etiquetas no se salen del ancho del producto */
+    container-type: inline-size;
+    position: relative;
+    inline-size: var(--ui-exploded-size, min(100%, calc(100svh - var(--ui-exploded-top, var(--_top)) - var(--ui-space-6))));
+    aspect-ratio: var(--ui-exploded-ratio, 1);
+    margin: 0 auto;
+    /* Luz detrás del producto (con los colores del tema) */
+    background: radial-gradient(closest-side, var(--ui-color-primary-soft), transparent);
+  }
+
+  :where(.ui-exploded-parts) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(.ui-exploded-part) {
+    position: absolute;
+    inset: 0;
+    z-index: var(--ui-part-z, auto);
+    pointer-events: none;
+  }
+
+  :where(.ui-exploded-part) > :where(img),
+  :where(.ui-exploded-poster) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  /* La etiqueta aparece cuando la pieza se separa (los lectores de pantalla siempre la leen) */
+  :where(.ui-exploded-label) {
+    position: absolute;
+    inset-inline-start: var(--ui-part-label-x, 50%);
+    inset-block-start: var(--ui-part-label-y, 0%);
+    translate: -50% -50%;
+    padding: 0.25em 0.6em;
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-control);
+    background: var(--ui-exploded-label-bg, var(--ui-color-bg-elevated));
+    color: var(--ui-color-text);
+    font-family: var(--ui-font-mono);
+    font-size: var(--ui-text-xs);
+    letter-spacing: 0.04em;
+    inline-size: max-content;
+    max-inline-size: 34cqi;
+    text-align: center;
+    text-wrap: balance;
+    box-shadow: var(--ui-shadow-sm);
+    opacity: 0;
+  }
+
+  @keyframes ui-exploded-part {
+    0%,
+    10% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+    42%,
+    58% {
+      translate: calc(var(--ui-part-x, 0%) * var(--ui-explode-amount)) calc(var(--ui-part-y, 0%) * var(--ui-explode-amount));
+      rotate: calc(var(--ui-part-rotate, 0deg) * var(--ui-explode-amount));
+    }
+    90%,
+    100% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+  }
+
+  @keyframes ui-exploded-label {
+    0%,
+    34% {
+      opacity: 0;
+    }
+    44%,
+    56% {
+      /* Con el movimiento apagado las etiquetas no aparecen */
+      opacity: min(1, var(--ui-explode-amount) * 4);
+    }
+    66%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Versión de celular: se desarma mientras sale por arriba y queda desarmado */
+  @keyframes ui-exploded-part-out {
+    0% {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+    65%,
+    100% {
+      translate: calc(var(--ui-part-x, 0%) * var(--ui-explode-amount)) calc(var(--ui-part-y, 0%) * var(--ui-explode-amount));
+      rotate: calc(var(--ui-part-rotate, 0deg) * var(--ui-explode-amount));
+    }
+  }
+  @keyframes ui-exploded-label-out {
+    0%,
+    45% {
+      opacity: 0;
+    }
+    65%,
+    100% {
+      opacity: min(1, var(--ui-explode-amount) * 4);
+    }
+  }
+
+  /* Solo si el movimiento está permitido, el navegador lo soporta y la pantalla es alta */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      :where(.ui-exploded[data-renderer="layers"]) {
+        view-timeline: --ui-exploded block;
+        min-block-size: calc(var(--ui-scene-length) * var(--ui-exploded-length, var(--_length)));
+      }
+      :where(.ui-exploded[data-renderer="layers"]) :where(.ui-exploded-stage) {
+        position: sticky;
+        inset-block-start: var(--ui-exploded-top, var(--_top));
+      }
+      :where(.ui-exploded[data-renderer="layers"]) :where(.ui-exploded-part) {
+        animation-name: var(--ui-exploded-part-keyframes, ui-exploded-part);
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --ui-exploded;
+        animation-range: var(--ui-exploded-range, contain 0% contain 100%);
+      }
+      :where(.ui-exploded[data-renderer="layers"]) :where(.ui-exploded-label) {
+        animation-name: var(--ui-exploded-label-keyframes, ui-exploded-label);
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --ui-exploded;
+        animation-range: var(--ui-exploded-range, contain 0% contain 100%);
+      }
+    }
+  }
+}

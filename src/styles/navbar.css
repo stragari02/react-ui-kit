@@ -1,0 +1,235 @@
+/*
+ * Barra de menú. Siempre ocupa una sola fila: marca, menú y botones.
+ * Cuando es angosta, los enlaces se esconden detrás de un botón, ese botón muestra solo el ícono
+ * y el selector de idioma usa códigos cortos ("ES | EN").
+ * Se puede ajustar: --ui-navbar-bg (fondo), --ui-navbar-border-color (borde) y --ui-navbar-height
+ * (alto; otras partes de la página lo usan para no quedar tapadas por la barra).
+ */
+@layer components {
+  :where(.ui-navbar) {
+    --_navbar-bg: var(--ui-color-bg);
+    --_navbar-border-color: var(--ui-color-border);
+    container: navbar / inline-size;
+    position: relative;
+    z-index: var(--ui-z-sticky);
+    background: var(--ui-navbar-bg, var(--_navbar-bg));
+    border-block-end: var(--ui-border-width) solid var(--ui-navbar-border-color, var(--_navbar-border-color));
+  }
+  :where(.ui-navbar[data-sticky]) {
+    position: sticky;
+    inset-block-start: 0;
+  }
+  :where(.ui-navbar[data-variant="glass"]) {
+    --_navbar-bg: color-mix(in oklab, var(--ui-color-bg) 72%, transparent);
+    backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+  }
+  :where(.ui-navbar[data-variant="transparent"]) {
+    --_navbar-bg: transparent;
+    --_navbar-border-color: transparent;
+  }
+
+  :where(.ui-navbar-inner) {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--ui-space-2) var(--ui-space-3);
+    inline-size: min(100% - 2 * var(--ui-container-x), var(--ui-container-max));
+    min-block-size: var(--ui-navbar-height, 4rem);
+    margin-inline: auto;
+    padding-block: 0;
+  }
+
+  :where(.ui-navbar-brand) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-space-2);
+    /* El nombre puede achicarse para que la barra nunca ocupe dos filas */
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    margin-inline-end: auto;
+    line-height: var(--ui-leading-snug);
+    text-wrap: balance;
+    font-family: var(--ui-heading-font);
+    font-size: var(--ui-text-lg);
+    font-weight: var(--ui-heading-weight);
+    text-transform: var(--ui-heading-transform);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  :where(.ui-navbar-toggle) {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ui-space-2);
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    padding-inline: var(--ui-space-3);
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: min(var(--ui-radius-control), var(--ui-radius-md));
+    background: transparent;
+    color: inherit;
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-weight-semibold);
+    cursor: pointer;
+  }
+  :where(.ui-navbar-toggle-icon) {
+    inline-size: 1.1em;
+    block-size: 2px;
+    background: currentColor;
+    box-shadow: 0 -5px currentColor, 0 5px currentColor;
+  }
+
+  /* Menú desplegable (pantallas angostas) */
+  :where(.ui-navbar-menu) {
+    position: fixed;
+    inset: auto;
+    inset-block-start: calc(var(--ui-navbar-height, 4rem) + var(--ui-space-2));
+    inset-inline: var(--ui-container-x);
+    inline-size: auto;
+    max-block-size: calc(100dvh - var(--ui-navbar-height, 4rem) - var(--ui-space-5));
+    overflow: auto;
+    margin: 0;
+    padding: var(--ui-space-3);
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-surface);
+    background: var(--ui-color-bg-elevated);
+    color: var(--ui-color-text);
+    box-shadow: var(--ui-shadow-lg);
+  }
+  :where(.ui-navbar-links) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-1);
+  }
+  :where(.ui-navbar-link) {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--ui-space-3);
+    border-radius: min(var(--ui-radius-control), var(--ui-radius-md));
+    color: inherit;
+    font-weight: var(--ui-weight-medium);
+    text-decoration: none;
+    transition: background-color var(--ui-duration-fast) var(--ui-ease-standard);
+  }
+  @media (hover: hover) {
+    :where(.ui-navbar-link:hover) {
+      background-color: var(--ui-color-primary-soft);
+    }
+  }
+  :where(.ui-navbar-link[aria-current]) {
+    color: var(--ui-color-primary);
+  }
+
+  :where(.ui-navbar-actions) {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--ui-space-2);
+  }
+
+  /* Selector de idioma: código corto si la barra es angosta, nombre completo si es ancha */
+  @container navbar (width < 40rem) {
+    :where(.ui-navbar) :where(.ui-lang-short) {
+      display: inline;
+    }
+    :where(.ui-navbar) :where(.ui-lang-full) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    :where(.ui-navbar) :where(.ui-lang-link) {
+      position: relative;
+      justify-content: center;
+      min-inline-size: 2.75rem;
+      padding-inline: var(--ui-space-2);
+    }
+  }
+  /* Muy angosta: el botón de menú muestra solo el ícono */
+  @container navbar (width < 30rem) {
+    :where(.ui-navbar-toggle) {
+      padding-inline: 0;
+    }
+    :where(.ui-navbar-toggle) > :where(span:not(.ui-navbar-toggle-icon)) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @container navbar (min-width: 56rem) {
+    :where(.ui-navbar-toggle) {
+      display: none;
+    }
+    :where(.ui-navbar-menu) {
+      display: block;
+      position: static;
+      inset: auto;
+      max-block-size: none;
+      overflow: visible;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      color: inherit;
+    }
+    :where(.ui-navbar-links) {
+      flex-direction: row;
+    }
+  }
+
+  /* floating: la barra se ve como una cápsula de vidrio que flota separada del borde. */
+  /* La cápsula necesita aire arriba y abajo, así que la barra es un poco más alta
+     y el resto de la página lo tiene en cuenta. */
+  :where(:root:has(.ui-navbar[data-variant="floating"])) {
+    --ui-navbar-height: 4.25rem;
+  }
+  @media (width >= 48rem) {
+    :where(:root:has(.ui-navbar[data-variant="floating"])) {
+      --ui-navbar-height: 4.75rem;
+    }
+  }
+  :where(.ui-navbar[data-variant="floating"]) {
+    --_navbar-bg: transparent;
+    --_navbar-border-color: transparent;
+    --_floating-pad: 0.375rem;
+    padding-block: var(--_floating-pad);
+    border-block-end: 0;
+  }
+  :where(.ui-navbar[data-variant="floating"]) :where(.ui-navbar-inner) {
+    inline-size: min(100% - 2 * var(--ui-container-x), var(--ui-container-max) - 8rem);
+    min-block-size: calc(var(--ui-navbar-height, 4rem) - 2 * var(--_floating-pad));
+    padding-inline: var(--ui-space-2) var(--ui-space-2);
+    padding-inline-start: var(--ui-space-4);
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-pill);
+    background: color-mix(in oklab, var(--ui-color-bg-elevated) 72%, transparent);
+    backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+    box-shadow: var(--ui-shadow-md), var(--ui-shadow-inner-glow);
+  }
+  /* Muy angosta: menos margen a los lados para que entre el nombre */
+  @container navbar (width < 30rem) {
+    :where(.ui-navbar[data-variant="floating"]) :where(.ui-navbar-inner) {
+      inline-size: calc(100% - 2 * var(--ui-space-2));
+      padding-inline-start: var(--ui-space-3);
+    }
+  }
+
+  /* El botón destacado de la cabecera se oculta si la barra es muy angosta
+     (en celulares ya está la barra de WhatsApp abajo). */
+  @container navbar (width < 40rem) {
+    :where(.ui-navbar-cta) {
+      display: none;
+    }
+  }
+}

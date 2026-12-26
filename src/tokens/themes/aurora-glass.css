@@ -1,0 +1,66 @@
+/*
+ * Tema Aurora Glass (elegante y suave).
+ * Las tarjetas parecen de vidrio esmerilado.
+ */
+@layer reset, tokens, base, layout, components, sections, themes, overrides;
+
+@layer themes {
+  :where([data-theme="aurora-glass"]) {
+    --ui-font-display: var(--ui-typeface-sora, "Sora"), "Outfit", ui-sans-serif, system-ui, sans-serif;
+    --ui-font-body: var(--ui-typeface-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+    --ui-font-mono: ui-monospace, monospace;
+
+    --ui-color-bg: light-dark(#fbfaff, #0b0816);
+    --ui-color-bg-elevated: light-dark(#ffffff, #141026);
+    --ui-color-surface: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.06));
+    --ui-color-border: light-dark(rgb(60 40 120 / 0.12), rgb(255 255 255 / 0.12));
+    --ui-color-text: light-dark(#1a1433, #f5f3ff);
+    --ui-color-text-muted: light-dark(#5b5577, #a7a3c2);
+    --ui-color-primary: light-dark(#6d28d9, #a78bfa);
+    --ui-color-primary-contrast: light-dark(#ffffff, #140a2e);
+    --ui-color-accent: light-dark(#0f9488, #5eead4);
+    --ui-color-success: light-dark(#15803d, #4ade80);
+    --ui-color-warning: light-dark(#b45309, #fbbf24);
+    --ui-color-danger: light-dark(#b91c1c, #f87171);
+
+    --ui-color-primary-soft: color-mix(in oklab, var(--ui-color-primary) 16%, transparent);
+    --ui-color-accent-soft: color-mix(in oklab, var(--ui-color-accent) 16%, transparent);
+    --ui-grid-line: color-mix(in oklab, var(--ui-color-primary) 10%, transparent);
+
+    --ui-glow-primary: 0 12px 40px light-dark(rgb(109 40 217 / 0.18), rgb(167 139 250 / 0.35));
+    --ui-glow-accent: 0 12px 40px light-dark(rgb(15 148 136 / 0.18), rgb(94 234 212 / 0.3));
+    /* Manchas de luz difusa en el fondo */
+    --ui-gradient-hero:
+      radial-gradient(45% 55% at 15% 20%, light-dark(rgb(221 214 254 / 0.9), rgb(109 40 217 / 0.45)), transparent 70%),
+      radial-gradient(40% 50% at 85% 15%, light-dark(rgb(191 219 254 / 0.9), rgb(37 99 235 / 0.35)), transparent 70%),
+      radial-gradient(50% 60% at 60% 95%, light-dark(rgb(153 246 228 / 0.7), rgb(20 184 166 / 0.3)), transparent 70%);
+    --ui-hero-bg: var(--ui-gradient-hero), var(--ui-color-bg);
+    --ui-pattern-bg:
+      radial-gradient(circle at 1px 1px, var(--ui-grid-line) 1px, transparent 0) 0 0 / 24px 24px,
+      var(--ui-color-bg);
+
+    --ui-radius-control: var(--ui-radius-pill);
+    --ui-radius-surface: var(--ui-radius-xl);
+    --ui-corner-shape: squircle;
+    --ui-surface-blur: 18px;
+    --ui-emphasis-shadow: var(--ui-glow-primary);
+    --ui-heading-weight: var(--ui-weight-semibold);
+    --ui-eyebrow-color: var(--ui-color-accent);
+
+    /* Efectos: resplandor violeta suave, borde con luz arriba, brillo violeta y palabra destacada en cursiva */
+    --ui-glow-color: light-dark(rgb(167 139 250 / 0.3), rgb(139 92 246 / 0.3));
+    --ui-edge-gradient: linear-gradient(
+      180deg,
+      light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.35)),
+      transparent 55%,
+      color-mix(in oklab, var(--ui-color-accent) 35%, transparent)
+    );
+    --ui-spotlight-color: light-dark(rgb(109 40 217 / 0.08), rgb(167 139 250 / 0.14));
+    --ui-highlight-color: var(--ui-color-primary);
+    --ui-highlight-font: ui-serif, "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --ui-highlight-style: italic;
+    --ui-highlight-weight: var(--ui-weight-regular);
+    --ui-highlight-bg: none;
+    --ui-highlight-clip: border-box;
+  }
+}

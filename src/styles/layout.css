@@ -1,0 +1,69 @@
+/*
+ * Acomodo de elementos: contenedor centrado, filas/columnas y cuadrículas que se adaptan al ancho.
+ * Se puede ajustar: --ui-stack-gap, --ui-grid-gap (espacios) y --ui-grid-min (ancho mínimo de celda).
+ */
+@layer layout {
+  /* Container ------------------------------------------------------------ */
+  :where(.ui-container) {
+    --_container-max: var(--ui-container-max);
+    inline-size: min(100% - 2 * var(--ui-container-x), var(--_container-max));
+    margin-inline: auto;
+  }
+  :where(.ui-container[data-size="narrow"]) { --_container-max: var(--ui-container-narrow); }
+  :where(.ui-container[data-size="wide"]) { --_container-max: var(--ui-container-wide); }
+  :where(.ui-container[data-size="full"]) { inline-size: 100%; }
+
+  /* Stack ---------------------------------------------------------------- */
+  :where(.ui-stack) {
+    --_gap: var(--ui-space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-stack-gap, var(--_gap));
+  }
+  :where(.ui-stack[data-direction="row"]) { flex-direction: row; }
+  :where(.ui-stack[data-wrap]) { flex-wrap: wrap; }
+  :where(.ui-stack[data-align="start"]) { align-items: flex-start; }
+  :where(.ui-stack[data-align="center"]) { align-items: center; }
+  :where(.ui-stack[data-align="end"]) { align-items: flex-end; }
+  :where(.ui-stack[data-align="stretch"]) { align-items: stretch; }
+  :where(.ui-stack[data-align="baseline"]) { align-items: baseline; }
+  :where(.ui-stack[data-justify="start"]) { justify-content: flex-start; }
+  :where(.ui-stack[data-justify="center"]) { justify-content: center; }
+  :where(.ui-stack[data-justify="end"]) { justify-content: flex-end; }
+  :where(.ui-stack[data-justify="between"]) { justify-content: space-between; }
+
+  /* Cuadrícula: pone tantas columnas como entren, con un máximo */
+  :where(.ui-grid) {
+    --_gap: var(--ui-space-5);
+    --_grid-cols: 12;
+    --_grid-gap: var(--ui-grid-gap, var(--_gap));
+    display: grid;
+    gap: var(--_grid-gap);
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(
+        min(100%, max(var(--ui-grid-min, 15rem), (100% - (var(--_grid-cols) - 1) * var(--_grid-gap)) / var(--_grid-cols))),
+        1fr
+      )
+    );
+  }
+  :where(.ui-grid[data-columns="1"]) { --_grid-cols: 1; }
+  :where(.ui-grid[data-columns="2"]) { --_grid-cols: 2; }
+  :where(.ui-grid[data-columns="3"]) { --_grid-cols: 3; }
+  :where(.ui-grid[data-columns="4"]) { --_grid-cols: 4; }
+  :where(.ui-grid[data-columns="5"]) { --_grid-cols: 5; }
+  :where(.ui-grid[data-columns="6"]) { --_grid-cols: 6; }
+
+  /* Tamaños de espacio entre elementos (data-gap="0..10") */
+  :where(.ui-stack, .ui-grid):where([data-gap="0"]) { --_gap: var(--ui-space-0); }
+  :where(.ui-stack, .ui-grid):where([data-gap="1"]) { --_gap: var(--ui-space-1); }
+  :where(.ui-stack, .ui-grid):where([data-gap="2"]) { --_gap: var(--ui-space-2); }
+  :where(.ui-stack, .ui-grid):where([data-gap="3"]) { --_gap: var(--ui-space-3); }
+  :where(.ui-stack, .ui-grid):where([data-gap="4"]) { --_gap: var(--ui-space-4); }
+  :where(.ui-stack, .ui-grid):where([data-gap="5"]) { --_gap: var(--ui-space-5); }
+  :where(.ui-stack, .ui-grid):where([data-gap="6"]) { --_gap: var(--ui-space-6); }
+  :where(.ui-stack, .ui-grid):where([data-gap="7"]) { --_gap: var(--ui-space-7); }
+  :where(.ui-stack, .ui-grid):where([data-gap="8"]) { --_gap: var(--ui-space-8); }
+  :where(.ui-stack, .ui-grid):where([data-gap="9"]) { --_gap: var(--ui-space-9); }
+  :where(.ui-stack, .ui-grid):where([data-gap="10"]) { --_gap: var(--ui-space-10); }
+}

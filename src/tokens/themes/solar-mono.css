@@ -1,0 +1,61 @@
+/*
+ * Tema Solar Mono (industrial y minimalista).
+ * Blanco y negro con un acento cálido, líneas de guía visibles y etiquetas en mayúsculas.
+ */
+@layer reset, tokens, base, layout, components, sections, themes, overrides;
+
+@layer themes {
+  :where([data-theme="solar-mono"]) {
+    --ui-font-display: var(--ui-typeface-unbounded, "Unbounded"), "Syne", ui-sans-serif, system-ui, sans-serif;
+    --ui-font-body: var(--ui-typeface-manrope, "Manrope"), ui-sans-serif, system-ui, sans-serif;
+    --ui-font-mono: var(--ui-typeface-ibm-plex-mono, "IBM Plex Mono"), ui-monospace, monospace;
+
+    --ui-color-bg: light-dark(#f2efe9, #111111);
+    --ui-color-bg-elevated: light-dark(#ffffff, #1a1a1a);
+    --ui-color-surface: light-dark(#faf8f4, #1f1f1f);
+    --ui-color-border: light-dark(rgb(17 17 17 / 0.12), rgb(255 255 255 / 0.1));
+    --ui-color-text: light-dark(#111111, #f2efe9);
+    --ui-color-text-muted: light-dark(#5e5a53, #9c978e);
+    --ui-color-primary: light-dark(#d9480f, #ff6b1a);
+    --ui-color-primary-contrast: light-dark(#ffffff, #140600);
+    --ui-color-accent: light-dark(#4d7c0f, #c6ff3d);
+    --ui-color-success: light-dark(#2f7a3e, #7bd88f);
+    --ui-color-warning: light-dark(#a16207, #ffc24b);
+    --ui-color-danger: light-dark(#c0262d, #ff5c5c);
+
+    --ui-color-primary-soft: color-mix(in oklab, var(--ui-color-primary) 12%, transparent);
+    --ui-color-accent-soft: color-mix(in oklab, var(--ui-color-accent) 14%, transparent);
+    --ui-grid-line: var(--ui-color-border);
+
+    --ui-glow-primary: 0 10px 30px light-dark(rgb(217 72 15 / 0.18), rgb(255 107 26 / 0.35));
+    --ui-glow-accent: 0 10px 30px light-dark(rgb(77 124 15 / 0.15), rgb(198 255 61 / 0.25));
+    --ui-gradient-hero: linear-gradient(180deg, light-dark(#f2efe9, #111111) 0%, light-dark(#ede6da, #1a1410) 100%);
+    /* Líneas finas de guía en el fondo */
+    --ui-pattern-bg:
+      repeating-linear-gradient(90deg, var(--ui-grid-line) 0 1px, transparent 1px calc(100% / 12)),
+      var(--ui-color-bg);
+    --ui-hero-bg:
+      repeating-linear-gradient(90deg, var(--ui-grid-line) 0 1px, transparent 1px calc(100% / 12)),
+      var(--ui-gradient-hero);
+
+    --ui-radius-control: var(--ui-radius-xs);
+    --ui-radius-surface: var(--ui-radius-xs);
+    --ui-corner-shape: round;
+    --ui-emphasis-shadow: none;
+    --ui-heading-weight: var(--ui-weight-bold);
+    --ui-heading-transform: uppercase;
+    --ui-eyebrow-font: var(--ui-font-mono);
+    --ui-eyebrow-color: var(--ui-color-text-muted);
+
+    /* Efectos: sin resplandor ni borde de color; palabra destacada con efecto de resaltador */
+    --ui-glow-color: transparent;
+    --ui-edge-gradient: none;
+    --ui-spotlight-color: transparent;
+    --ui-highlight-color: currentColor;
+    --ui-highlight-bg: linear-gradient(transparent 58%, color-mix(in oklab, var(--ui-color-primary) 45%, transparent) 58% 92%, transparent 92%);
+    --ui-highlight-clip: border-box;
+    --ui-highlight-font: var(--ui-heading-font);
+    --ui-highlight-style: normal;
+    --ui-highlight-weight: var(--ui-heading-weight);
+  }
+}

@@ -1,0 +1,19 @@
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-4);
+}
+.demo-controls label {
+  display: grid;
+  gap: var(--ui-space-1);
+  font-size: var(--ui-text-sm);
+}
+.demo-controls select {
+  min-block-size: 2.75rem;
+  padding-inline: var(--ui-space-3);
+  border: 1px solid currentColor;
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-color-bg-elevated);
+  color: inherit;
+  font: inherit;
+}

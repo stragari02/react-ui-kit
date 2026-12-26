@@ -1,0 +1,22 @@
+/*
+ * Todos los estilos de los componentes básicos.
+ * Se cargan después de los temas (tokens/index.css).
+ */
+@layer reset, tokens, base, layout, components, sections, themes, overrides;
+
+@import "./reset.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./typography.css";
+@import "./button.css";
+@import "./badge.css";
+@import "./card.css";
+@import "./field.css";
+@import "./language-switcher.css"; /* va antes del menú, que lo achica */
+@import "./navbar.css";
+@import "./footer.css";
+@import "./sticky-bar.css";
+@import "./exploded-product.css";
+@import "./calendar.css";
+@import "./feedback.css";
+@import "./section.css";

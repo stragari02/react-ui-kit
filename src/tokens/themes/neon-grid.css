@@ -1,0 +1,72 @@
+/*
+ * Tema Neon Grid (tecnológico, estilo neón).
+ * Un tema solo cambia valores (colores, letras, efectos); nunca toca los componentes.
+ */
+@layer reset, tokens, base, layout, components, sections, themes, overrides;
+
+@layer themes {
+  :where([data-theme="neon-grid"]) {
+    --ui-font-display: var(--ui-typeface-orbitron, "Orbitron"), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --ui-font-body: var(--ui-typeface-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+    --ui-font-mono: var(--ui-typeface-jetbrains-mono, "JetBrains Mono"), ui-monospace, monospace;
+
+    --ui-color-bg: light-dark(#f4f7ff, #05060d);
+    --ui-color-bg-elevated: light-dark(#ffffff, #0c0f1f);
+    --ui-color-surface: light-dark(rgb(255 255 255 / 0.8), rgb(20 24 48 / 0.72));
+    --ui-color-border: light-dark(rgb(10 20 60 / 0.12), rgb(0 229 255 / 0.18));
+    --ui-color-text: light-dark(#0a0f24, #e8f1ff);
+    --ui-color-text-muted: light-dark(#4a5375, #8a94b8);
+    --ui-color-primary: light-dark(#0090b8, #00e5ff);
+    --ui-color-primary-contrast: light-dark(#ffffff, #001018);
+    --ui-color-accent: light-dark(#c2189e, #ff2bd6);
+    --ui-color-success: light-dark(#0f9d63, #3dffa2);
+    --ui-color-warning: light-dark(#b7791f, #ffc845);
+    --ui-color-danger: light-dark(#d12a4a, #ff4d6d);
+
+    --ui-color-primary-soft: color-mix(in oklab, var(--ui-color-primary) 14%, transparent);
+    --ui-color-accent-soft: color-mix(in oklab, var(--ui-color-accent) 14%, transparent);
+    --ui-grid-line: color-mix(in oklab, var(--ui-color-primary) 14%, transparent);
+
+    --ui-glow-primary:
+      0 0 24px light-dark(rgb(0 144 184 / 0.25), rgb(0 229 255 / 0.55)),
+      0 0 64px light-dark(transparent, rgb(0 229 255 / 0.25));
+    --ui-glow-accent: 0 0 24px light-dark(rgb(194 24 158 / 0.2), rgb(255 43 214 / 0.5));
+    --ui-gradient-hero: radial-gradient(
+      60% 50% at 50% 0%,
+      light-dark(rgb(0 144 184 / 0.15), rgb(0 229 255 / 0.25)),
+      transparent 70%
+    );
+    /* Cuadrícula de fondo estilo retro-futurista */
+    --ui-pattern-bg:
+      linear-gradient(var(--ui-grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, var(--ui-grid-line) 1px, transparent 1px) 0 0 / 48px 48px,
+      var(--ui-color-bg);
+    --ui-hero-bg: var(--ui-gradient-hero), var(--ui-pattern-bg);
+
+    /* Personalidad: esquinas cortadas (en los navegadores que lo permiten) y resplandor */
+    --ui-radius-control: var(--ui-radius-sm);
+    --ui-radius-surface: var(--ui-radius-md);
+    --ui-corner-shape: bevel;
+    --ui-emphasis-shadow: var(--ui-glow-primary);
+    --ui-heading-weight: var(--ui-weight-black);
+    --ui-eyebrow-font: var(--ui-font-mono);
+    --ui-eyebrow-color: var(--ui-color-accent);
+
+    /* Efectos: resplandor celeste, borde de celeste a fucsia, brillo celeste y palabra destacada en degradado */
+    --ui-glow-color: light-dark(rgb(0 144 184 / 0.22), rgb(0 229 255 / 0.28));
+    --ui-edge-gradient: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--ui-color-primary) 70%, transparent),
+      transparent 40%,
+      transparent 60%,
+      color-mix(in oklab, var(--ui-color-accent) 60%, transparent)
+    );
+    --ui-spotlight-color: light-dark(rgb(0 144 184 / 0.12), rgb(0 229 255 / 0.14));
+    --ui-highlight-color: transparent;
+    --ui-highlight-bg: linear-gradient(100deg, var(--ui-color-primary), var(--ui-color-accent));
+    --ui-highlight-clip: text;
+    --ui-highlight-font: var(--ui-heading-font);
+    --ui-highlight-style: normal;
+    --ui-highlight-weight: var(--ui-heading-weight);
+  }
+}

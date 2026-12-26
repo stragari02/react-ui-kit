@@ -1,0 +1,99 @@
+/*
+ * Tema Graphite (sobrio y profesional, sin neón).
+ * Fondo casi negro con un solo color de acento (verde azulado), letras modernas
+ * y compactas, bordes finos con un toque de luz arriba y un resplandor muy leve.
+ *
+ * Versiones de color (mismas letras y misma estructura):
+ *   graphite oscuro → grafito
+ *   graphite claro  → blanco suave
+ *   graphite-sand   → arena / beige cálido; igual que graphite, solo cambian los colores
+ */
+@layer reset, tokens, base, layout, components, sections, themes, overrides;
+
+@layer themes {
+  :where([data-theme="graphite"], [data-theme="graphite-sand"]) {
+    --ui-font-display: var(--ui-typeface-geist, "Geist"), "Inter", ui-sans-serif, system-ui, sans-serif;
+    --ui-font-body: var(--ui-typeface-geist, "Geist"), "Inter", ui-sans-serif, system-ui, sans-serif;
+    --ui-font-mono: var(--ui-typeface-geist-mono, "Geist Mono"), ui-monospace, monospace;
+
+    --ui-color-bg: light-dark(#fafafa, #0a0b0d);
+    --ui-color-bg-elevated: light-dark(#ffffff, #111317);
+    --ui-color-surface: light-dark(#ffffff, rgb(255 255 255 / 0.03));
+    --ui-color-border: light-dark(rgb(15 23 42 / 0.1), rgb(255 255 255 / 0.08));
+    --ui-color-text: light-dark(#0b0d12, #ededef);
+    --ui-color-text-muted: light-dark(#5b6170, #8b8f98);
+    --ui-color-primary: light-dark(#0f7d6f, #3fd4ac);
+    --ui-color-primary-contrast: light-dark(#ffffff, #04140f);
+    --ui-color-accent: light-dark(#2a4d5c, #8fb3c4);
+    --ui-color-success: light-dark(#15803d, #4ade80);
+    --ui-color-warning: light-dark(#a16207, #fbbf24);
+    --ui-color-danger: light-dark(#b91c1c, #f87171);
+
+    --ui-color-primary-soft: color-mix(in oklab, var(--ui-color-primary) 12%, transparent);
+    --ui-color-accent-soft: color-mix(in oklab, var(--ui-color-accent) 12%, transparent);
+    --ui-grid-line: light-dark(rgb(15 23 42 / 0.06), rgb(255 255 255 / 0.05));
+
+    --ui-shadow-inner-glow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.06));
+    --ui-glow-primary: 0 8px 32px -8px color-mix(in oklab, var(--ui-color-primary) 45%, transparent);
+    --ui-glow-accent: 0 8px 32px -8px color-mix(in oklab, var(--ui-color-accent) 40%, transparent);
+    /* Luz suave desde arriba y una cuadrícula fina que se desvanece hacia abajo */
+    --ui-gradient-hero:
+      radial-gradient(50% 45% at 50% 0%, light-dark(rgb(15 125 111 / 0.1), rgb(63 212 172 / 0.12)), transparent 75%);
+    --ui-pattern-bg:
+      linear-gradient(var(--ui-grid-line) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, var(--ui-grid-line) 1px, transparent 1px) 0 0 / 64px 64px,
+      var(--ui-color-bg);
+    --ui-hero-bg:
+      var(--ui-gradient-hero),
+      linear-gradient(to bottom, transparent 55%, var(--ui-color-bg)),
+      var(--ui-pattern-bg);
+
+    --ui-radius-control: var(--ui-radius-pill);
+    --ui-radius-surface: var(--ui-radius-lg);
+    --ui-corner-shape: round;
+    --ui-surface-blur: 0px;
+    --ui-emphasis-shadow: var(--ui-shadow-inner-glow), var(--ui-shadow-md);
+    --ui-heading-weight: var(--ui-weight-semibold);
+    --ui-heading-transform: none;
+    --ui-eyebrow-font: var(--ui-font-mono);
+    --ui-eyebrow-color: var(--ui-color-primary);
+    --ui-tracking-display: -0.04em;
+    --ui-tracking-heading: -0.03em;
+
+    /* Efectos: resplandor muy leve, borde con luz arriba, brillo blanco suave y palabra destacada en degradado */
+    --ui-glow-color: light-dark(rgb(15 125 111 / 0.1), rgb(63 212 172 / 0.1));
+    --ui-glow-size: min(80vw, 56rem);
+    --ui-edge-gradient: linear-gradient(
+      180deg,
+      light-dark(rgb(15 23 42 / 0.14), rgb(255 255 255 / 0.16)),
+      transparent 45%
+    );
+    --ui-spotlight-color: light-dark(rgb(15 125 111 / 0.06), rgb(255 255 255 / 0.05));
+    --ui-highlight-color: transparent;
+    --ui-highlight-bg: linear-gradient(95deg, var(--ui-color-text) 10%, var(--ui-color-primary) 90%);
+    --ui-highlight-clip: text;
+    --ui-highlight-font: var(--ui-heading-font);
+    --ui-highlight-style: normal;
+    --ui-highlight-weight: var(--ui-heading-weight);
+  }
+
+  /* Arena / beige: misma personalidad, colores cálidos. En modo oscuro, café tostado. */
+  :where([data-theme="graphite-sand"]) {
+    --ui-color-bg: light-dark(#f2ece2, #17140f);
+    --ui-color-bg-elevated: light-dark(#faf6ef, #201c16);
+    --ui-color-surface: light-dark(#faf6ef, rgb(255 244 225 / 0.04));
+    --ui-color-border: light-dark(rgb(70 52 30 / 0.14), rgb(255 236 205 / 0.1));
+    --ui-color-text: light-dark(#2b2620, #efe8dc);
+    --ui-color-text-muted: light-dark(#7a6f61, #a99d8c);
+    --ui-color-primary: light-dark(#1d6f63, #5fcfb3);
+    --ui-color-primary-contrast: light-dark(#f7f2ea, #0c1a16);
+    --ui-color-accent: light-dark(#9a5b34, #d9a27a);
+    --ui-grid-line: light-dark(rgb(70 52 30 / 0.07), rgb(255 236 205 / 0.05));
+    --ui-shadow-inner-glow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 236 205 / 0.06));
+    --ui-gradient-hero:
+      radial-gradient(50% 45% at 50% 0%, light-dark(rgb(29 111 99 / 0.09), rgb(95 207 179 / 0.1)), transparent 75%);
+    --ui-glow-color: light-dark(rgb(29 111 99 / 0.08), rgb(95 207 179 / 0.08));
+    --ui-edge-gradient: linear-gradient(180deg, light-dark(rgb(70 52 30 / 0.18), rgb(255 236 205 / 0.14)), transparent 45%);
+    --ui-spotlight-color: light-dark(rgb(29 111 99 / 0.06), rgb(255 236 205 / 0.05));
+  }
+}

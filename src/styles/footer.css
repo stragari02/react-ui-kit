@@ -1,0 +1,66 @@
+/* Pie de página. Se puede ajustar el fondo con --ui-footer-bg. */
+@layer components {
+  :where(.ui-footer) {
+    container: footer / inline-size;
+    padding-block: var(--ui-space-8) var(--ui-space-6);
+    border-block-start: var(--ui-border-width) solid var(--ui-color-border);
+    background: var(--ui-footer-bg, var(--ui-color-bg-elevated));
+    color: var(--ui-color-text);
+  }
+  :where(.ui-footer-inner) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--ui-space-6);
+    inline-size: min(100% - 2 * var(--ui-container-x), var(--ui-container-max));
+    margin-inline: auto;
+  }
+  @container footer (min-width: 48rem) {
+    :where(.ui-footer-inner) {
+      grid-template-columns: minmax(16rem, 2fr) repeat(auto-fit, minmax(10rem, 1fr));
+    }
+  }
+  :where(.ui-footer-section) {
+    display: grid;
+    align-content: start;
+    gap: var(--ui-space-3);
+  }
+  :where(.ui-footer-title) {
+    font-family: var(--ui-eyebrow-font);
+    font-size: var(--ui-text-sm);
+    font-weight: var(--ui-weight-semibold);
+    letter-spacing: var(--ui-tracking-caps);
+    text-transform: uppercase;
+    color: var(--ui-color-text-muted);
+  }
+  :where(.ui-footer) :where(a) {
+    color: inherit;
+  }
+  /* En pantallas táctiles los enlaces del pie son más fáciles de tocar */
+  @media (pointer: coarse) {
+    :where(.ui-footer-section) :where(li > a) {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+    }
+    :where(.ui-footer-section) :where(ul:has(> li > a)) {
+      row-gap: 0;
+    }
+  }
+  @media (hover: hover) {
+    :where(.ui-footer) :where(a:hover) {
+      color: var(--ui-color-primary);
+    }
+  }
+  :where(.ui-footer-bottom) {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-3) var(--ui-space-5);
+    padding-block-start: var(--ui-space-5);
+    border-block-start: var(--ui-border-width) solid var(--ui-color-border);
+    font-size: var(--ui-text-sm);
+    color: var(--ui-color-text-muted);
+  }
+}
